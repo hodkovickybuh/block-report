@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café partners, Sep to Nov 2026</title>
+<meta name="claude:search" content="A one-page report on invented café partners of a coffee roaster: profit, month by month, where the money goes, verdict, every café and the ones that decide the result, in English and Czech. Dark cards with large figures, a sticky sidebar with the answer and key numbers, ranked bars, column charts and tables. Also known as a partner P&L or business report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    fontFamily: { sans: ["Geist", "system-ui", "sans-serif"], serif: ["Geist", "system-ui", "sans-serif"] },
+    borderColor: { DEFAULT: "hsl(var(--border))" },
+    colors: { border: "hsl(var(--border))", background: "hsl(var(--background))", foreground: "hsl(var(--foreground))", muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" } },
+  } },
+}
+;(function () {
+  var r = document.documentElement
+  function s() { var x = r.getAttribute("data-theme"); r.classList.toggle("dark", x ? x === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) }
+  s(); new MutationObserver(s).observe(r, { attributes: true, attributeFilter: ["data-theme"] })
+})()
+</script>
+<style>
+:root { --background: 40 10% 96.5%; --foreground: 0 0% 7%; --muted: 40 6% 93%; --muted-foreground: 240 3% 40%; --border: 40 6% 87%;
+  --card: #ffffff; --card2: #f2f2ef; --rail: #efefeb; --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 4px 16px rgb(0 0 0 / .04);
+  --ok: #12924a; --warn: #b77700; --bad: #dc3d3d; --acc: #3e63dd; --gray: #d2d2cd; --gray2: #aeaea8; }
+.dark { --background: 0 0% 3.9%; --foreground: 0 0% 93%; --muted: 240 3% 10%; --muted-foreground: 0 0% 62%; --border: 240 3% 14.5%;
+  --card: #111112; --card2: #19191b; --rail: #0d0d0e; --shadow: 0 1px 0 rgb(255 255 255 / .03) inset;
+  --ok: #3ecf8e; --warn: #ffc24d; --bad: #ff6b5e; --acc: #7c9cff; --gray: #3a3a3d; --gray2: #5c5c60; }
+* { border-color: hsl(var(--border)); min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; font-feature-settings: "ss01"; }
+.card { background: var(--card); border: 1px solid hsl(var(--border)); border-radius: 16px; box-shadow: var(--shadow); }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.025em; font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="root"><p style="font:14px system-ui;padding:32px;opacity:.6">Loading report…</p></div>
+
+<!-- ===== DATA: aggregates only, no personal data. Escape "</" as "<\/" inside strings. ===== -->
+<script id="report-data" type="application/json">
+{"months":["Sep","Oct","Nov"],"entities":[{"name":"Blue Door Café","code":"bluedoor","customers":18,"months":{"Sep":{"in":2752,"out":2311},"Oct":{"in":4099,"out":2703},"Nov":{"in":2980,"out":2488}}},{"name":"North Pier","code":"npier","customers":34,"months":{"Sep":{"in":1656,"out":1210},"Oct":{"in":2848,"out":1880},"Nov":{"in":4148,"out":1993}}},{"name":"Kettle & Co","code":"kettle","customers":44,"months":{"Sep":{"in":2142,"out":935},"Oct":{"in":3106,"out":2150},"Nov":{"in":3740,"out":2338}}},{"name":"Small Hours","code":"smallhrs","customers":6,"months":{"Sep":{"in":2522,"out":1784},"Oct":{"in":3578,"out":2240},"Nov":{"in":3562,"out":1484}}},{"name":"Field Kitchen","code":"fieldk","customers":55,"months":{"Sep":{"in":3064,"out":1026},"Oct":{"in":1046,"out":392},"Nov":{"in":1890,"out":952}}},{"name":"Corner Roast","code":"corner","customers":24,"months":{"Sep":{"in":2800,"out":1755},"Oct":{"in":3320,"out":3720},"Nov":{"in":3026,"out":2520}}},{"name":"Ginger Lane","code":"ginger","customers":41,"months":{"Sep":{"in":2947,"out":1665},"Oct":{"in":1248,"out":1335},"Nov":{"in":2039,"out":2123}}},{"name":"Tidewater","code":"tide","customers":10,"months":{"Sep":{"in":1240,"out":1334},"Oct":{"in":2191,"out":2974},"Nov":{"in":3000,"out":3186}}}],"outParts":[{"label":"Discounts on their orders","value":21389,"label_cs":"Slevy na jejich objednávky"},{"label":"Free bags and samples","value":12554,"label_cs":"Balíčky a vzorky zdarma"},{"label":"Commission to cafés","value":9300,"label_cs":"Provize kavárnám"},{"label":"Delivery we paid","value":3255,"label_cs":"Doprava, kterou jsme platili"}],"weekly":[{"week":"2026-09-01","orders":212},{"week":"2026-09-08","orders":238},{"week":"2026-09-15","orders":153},{"week":"2026-09-22","orders":191},{"week":"2026-09-29","orders":153},{"week":"2026-10-06","orders":248},{"week":"2026-10-13","orders":177},{"week":"2026-10-20","orders":189},{"week":"2026-10-27","orders":148},{"week":"2026-11-03","orders":142},{"week":"2026-11-10","orders":248},{"week":"2026-11-17","orders":227},{"week":"2026-11-24","orders":140}]}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  var root = document.getElementById("root")
+  if (root) root.innerHTML = '<pre style="font:13px ui-monospace,monospace;padding:24px;white-space:pre-wrap;color:#dc3d3d">Report ' + 'error: ' + String(e.message || e.error).replace(/</g, "&lt;") + "</pre>"
+})
+</script>
+<script type="text/babel" data-presets="react">
+/* ================= KIT: do not edit. Blocks, formatters, language. ================= */
+const D = JSON.parse(document.getElementById("report-data").textContent)
+const cn = (...a) => a.filter(Boolean).join(" ")
+const mix = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`
+
+/* Language: every report is English and Czech. */
+let LOCALE = "en-US"
+const LangCtx = React.createContext({ lang: "en", setLang: () => {} })
+function initialLang() {
+  const h = (location.hash || "").toLowerCase()
+  if (h === "#cs" || h === "#cz") return "cs"
+  if (h === "#en") return "en"
+  try { const s = localStorage.getItem("report-lang"); if (s === "en" || s === "cs") return s } catch (e) {}
+  return (navigator.language || "").toLowerCase().startsWith("cs") ? "cs" : "en"
+}
+function LangProvider({ children }) {
+  const [lang, setL] = React.useState(initialLang)
+  LOCALE = lang === "cs" ? "cs-CZ" : "en-US"
+  React.useEffect(() => { document.documentElement.lang = lang }, [lang])
+  React.useEffect(() => { const f = () => { const h = location.hash.toLowerCase(); if (h === "#cs" || h === "#cz") setL("cs"); if (h === "#en") setL("en") }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f) }, [])
+  const setLang = (l) => { setL(l); try { localStorage.setItem("report-lang", l) } catch (e) {} }
+  return <LangCtx.Provider value={{ lang, setLang }}>{children}</LangCtx.Provider>
+}
+/** const t = useT(); t("Money in", "Příjmy"). Strings or JSX. */
+function useT() { const { lang } = React.useContext(LangCtx); return (en, cs) => (lang === "cs" ? cs : en) }
+function LangToggle({ className }) {
+  const { lang, setLang } = React.useContext(LangCtx)
+  return (
+    <div role="group" aria-label="Language / Jazyk" className={cn("inline-flex rounded-full border bg-[color:var(--card)] p-0.5 text-xs", className)}>
+      {["en", "cs"].map((l) => (
+        <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l}
+          className={cn("h-7 min-w-10 rounded-full px-3 font-medium transition-colors focus-visible:outline focus-visible:outline-2", lang === l ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>
+          {l === "en" ? "EN" : "CZ"}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/* Formatters follow the language: en 64,944 63% 1 Sep, cs 64 944 63 % 1. 9. */
+const num = (v, d = 0) => Number(v).toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d })
+const f0 = (v) => num(Math.round(v))
+const f1 = (v) => num(v, 1)
+/* Money: set "currency" in DATA ("EUR", "CZK", ...). Default USD. The usd* names format whatever currency is set. */
+const CUR = String(D.currency || "USD").toUpperCase()
+const curFmt = (v, d, compact) => new Intl.NumberFormat(LOCALE, { style: "currency", currency: CUR, minimumFractionDigits: compact ? 0 : d, maximumFractionDigits: d, notation: compact ? "compact" : "standard" }).format(v)
+const usd0 = (v) => { const r = Math.round(v) || 0; return CUR === "USD" ? (r < 0 ? "-$" : "$") + f0(Math.abs(r)) : curFmt(r, 0) }
+const usd2 = (v) => (CUR === "USD" ? (v < 0 ? "-$" : "$") + num(Math.abs(v), 2) : curFmt(v, 2))
+const usdK = (v) => (CUR !== "USD" ? (Math.abs(v) >= 1e4 ? curFmt(v, 1, true) : usd0(v)) : Math.abs(v) >= 1e6 ? "$" + num(v / 1e6, 2) + "M" : Math.abs(v) >= 1e4 ? "$" + num(v / 1e3, Math.abs(v) >= 1e5 ? 0 : 1) + "K" : usd0(v))
+const pctS = () => (LOCALE === "cs-CZ" ? " %" : "%")
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0) + pctS()
+const pctv = (v, d = 1) => num(v, d) + pctS()
+/** +$1,234 / -$1,234 / $0 (values that round to zero get no sign). */
+const signed = (v, fmt = usd0) => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "-" : "") + fmt(Math.abs(v)) }
+const tone = (v) => (Math.round(v) > 0 ? "text-[color:var(--ok)]" : Math.round(v) < 0 ? "text-[color:var(--bad)]" : "")
+/** "2026-09-01" -> en "1 Sep" / cs "1. 9." (never wraps); long adds the weekday. Dates stay UTC. A Czech date ends with a dot: do not add a full stop after it. */
+const day = (s, long) => {
+  const d = new Date(s + "T00:00:00Z")
+  const nb = (x) => x.replace(/ /g, " ")
+  if (LOCALE === "cs-CZ") return nb(d.toLocaleDateString("cs-CZ", { timeZone: "UTC", day: "numeric", month: "numeric", weekday: long ? "short" : undefined }))
+  const wd = long ? d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" }) + " " : ""
+  return nb(wd + d.getUTCDate() + " " + d.toLocaleDateString("en-US", { timeZone: "UTC", month: "short" }))
+}
+
+/* Small pieces */
+function Card({ className, style, children }) { return <div className={cn("card", className)} style={style}>{children}</div> }
+function Dot({ c, className }) { return <i className={cn("inline-block h-2 w-2 shrink-0 rounded-full", className)} style={{ background: c }} /> }
+function Pill({ c, children }) { return <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums" style={{ color: c, background: mix(c, 13) }}>{children}</span> }
+
+/* Layout */
+function Shell({ rail, children }) {
+  return (
+    <div className="min-h-screen lg:grid lg:grid-cols-[minmax(300px,340px)_minmax(0,1fr)]">
+      <aside className="relative border-b bg-[color:var(--rail)] px-5 py-7 sm:px-8 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-7 lg:py-8">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-70" style={{ background: `radial-gradient(80% 100% at 20% 0%, ${mix("var(--ok)", 14)}, transparent 70%)` }} />
+        <div className="relative">{rail}</div>
+      </aside>
+      <main className="px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+        <div className="mx-auto flex max-w-[1120px] flex-col gap-16">{children}</div>
+      </main>
+    </div>
+  )
+}
+/** Headline: lead (coloured number) + after (rest of sentence 1) + rest (muted sentence 2). Up to 6 kpis. */
+function Rail({ eyebrow, lead, after, rest, kpis, nav, leadColor = "var(--ok)" }) {
+  const [on, setOn] = React.useState(nav && nav[0] ? nav[0][0] : null)
+  React.useEffect(() => {
+    if (!nav || !("IntersectionObserver" in window)) return
+    const els = nav.map(([id]) => document.getElementById(id)).filter(Boolean)
+    const io = new IntersectionObserver((es) => { const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) setOn(v.target.id) }, { rootMargin: "0px 0px -65% 0px" })
+    els.forEach((e) => io.observe(e))
+    return () => io.disconnect()
+  }, [nav && nav.map((n) => n[0]).join()])
+  return (
+    <>
+      <div className="flex items-start justify-between gap-4">
+        <p className="pt-1 text-xs leading-relaxed text-muted-foreground">{eyebrow}</p>
+        <LangToggle className="shrink-0" />
+      </div>
+      <h1 className="mt-6 text-[clamp(26px,6.4vw,30px)] font-semibold leading-[1.12] tracking-[-0.025em]" style={{ textWrap: "balance" }}>
+        <span style={{ color: leadColor }}>{lead}</span>{after}
+        <span className="mt-1 block font-medium text-muted-foreground">{rest}</span>
+      </h1>
+      <dl className="mt-7 grid grid-cols-2 gap-2">
+        {kpis.map((x) => (
+          <div key={x.k} className="card p-3.5">
+            <dt className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><Dot c={x.c} />{x.k}</dt>
+            <dd className={cn("num mt-1.5 leading-none", String(x.v).length > 7 ? "text-[17px]" : "text-[22px] whitespace-nowrap")}>{x.v}</dd>
+            {x.n && <dd className="mt-1.5 text-[11px] leading-snug text-muted-foreground">{x.n}</dd>}
+          </div>
+        ))}
+      </dl>
+      {nav && <nav className="mt-7 hidden flex-col gap-0.5 text-[13px] lg:flex">
+        {nav.map(([id, label]) => (
+          <a key={id} href={"#" + id} onClick={() => setOn(id)} className={cn("relative rounded-lg px-3 py-2 transition-colors", on === id ? "bg-[color:var(--card2)] font-medium text-foreground" : "text-muted-foreground hover:text-foreground")}>
+            {on === id && <i className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-[color:var(--ok)]" />}{label}
+          </a>
+        ))}
+      </nav>}
+    </>
+  )
+}
+function Lede({ children }) { return <p className="max-w-[64ch] text-[18px] leading-[1.6] text-muted-foreground [&_b]:font-medium [&_b]:text-foreground" style={{ textWrap: "pretty" }}>{children}</p> }
+function Section({ id, title, tag, cap, children }) {
+  return (
+    <section id={id} className="scroll-mt-8">
+      <div className="mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h2 className="text-[21px] font-semibold tracking-[-0.02em]">{title}</h2>
+          {tag && <span className="rounded-full border px-2.5 py-1 text-xs text-muted-foreground">{tag}</span>}
+        </div>
+        {cap && <p className="mt-1.5 max-w-[68ch] text-[14px] leading-relaxed text-muted-foreground">{cap}</p>}
+      </div>
+      {children}
+    </section>
+  )
+}
+function Pair({ id, children }) { return <div id={id} className="grid scroll-mt-8 gap-16 xl:grid-cols-2 xl:gap-8">{children}</div> }
+
+/* Small controls */
+function Tip({ tip, children, className, style }) {
+  return (
+    <div tabIndex={0} style={style} className={cn("group relative outline-none", className)}>
+      {children}
+      {tip && <div role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs text-background shadow-lg group-hover:block group-focus:block">{tip}</div>}
+    </div>
+  )
+}
+/** Segmented switch for one chart (counts vs shares). Never to hide sections. */
+function Switch({ value, onChange, options }) {
+  return (
+    <div role="group" className="mb-4 inline-flex rounded-full border bg-[color:var(--card)] p-0.5 text-[13px]">
+      {options.map(([v, label]) => (
+        <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={value === v}
+          className={cn("h-8 rounded-full px-3.5 transition-colors", value === v ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>{label}</button>
+      ))}
+    </div>
+  )
+}
+function Op({ s }) { return <div className="flex flex-none items-center justify-center self-center"><span className="flex h-8 w-8 items-center justify-center rounded-full border bg-[color:var(--card2)] text-[15px] text-muted-foreground">{s}</span></div> }
+
+/* Money and verdict blocks */
+function Equation({ terms, result, fmt = usd0 }) {
+  const good = result.value >= 0
+  const c = good ? "var(--ok)" : "var(--bad)"
+  return (
+    <div className="flex flex-col gap-2 md:flex-row md:items-stretch md:gap-3">
+      {terms.map((x, i) => (
+        <React.Fragment key={x.label}>
+          {i > 0 && <Op s={x.op || "−"} />}
+          <Card className="flex-1 p-6">
+            <div className="flex items-center gap-2 text-[13px] text-muted-foreground"><Dot c={x.value < 0 ? "var(--bad)" : "var(--ok)"} />{x.label}</div>
+            <div className="num mt-3 whitespace-nowrap text-[clamp(30px,3.3vw,40px)] leading-none">{fmt(Math.abs(x.value))}</div>
+            {x.note && <div className="mt-2.5 text-[13px] text-muted-foreground">{x.note}</div>}
+          </Card>
+        </React.Fragment>
+      ))}
+      <Op s="=" />
+      <div className="flex-1 rounded-2xl border p-6" style={{ background: `linear-gradient(160deg, ${mix(c, 20)}, ${mix(c, 5)} 70%)`, borderColor: mix(c, 35) }}>
+        <div className="text-[13px] font-medium" style={{ color: c }}>{result.label}</div>
+        <div className={cn("num mt-3 whitespace-nowrap text-[clamp(30px,3.3vw,40px)] leading-none", tone(result.value))}>{signed(result.value, fmt)}</div>
+        {result.note && <div className="mt-2.5 text-[13px] text-muted-foreground">{result.note}</div>}
+      </div>
+    </div>
+  )
+}
+function Warn({ children }) {
+  return (
+    <div className="flex gap-2.5 rounded-xl border p-3 text-[13px] leading-snug" style={{ background: mix("var(--warn)", 9), borderColor: mix("var(--warn)", 30) }}>
+      <span className="mt-px flex h-4 w-4 flex-none items-center justify-center rounded-full text-[10px] font-bold text-black" style={{ background: "var(--warn)" }}>!</span>
+      <div className="[&_b]:font-semibold">{children}</div>
+    </div>
+  )
+}
+function Periods({ items, fmt = usd0 }) {
+  return (
+    <div className={cn("grid gap-3", items.length >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+      {items.map((p) => {
+        const inn = p.lines.reduce((a, [, v]) => a + (v > 0 ? v : 0), 0)
+        const kept = inn > 0 ? Math.max(0, Math.min(100, (100 * p.net) / inn)) : 0
+        return (
+          <Card key={p.title} className="flex flex-col p-6">
+            <h3 className="text-[14px] font-medium text-muted-foreground">{p.title}</h3>
+            <div className={cn("num mt-2 text-[34px] leading-none", tone(p.net))}>{signed(p.net, fmt)}</div>
+            {p.note && <div className="mt-2 text-[13px] text-muted-foreground">{p.note}</div>}
+            {inn > 0 && <div className="mt-4 flex h-1.5 gap-[2px] overflow-hidden rounded-full">
+              <i className="block h-full rounded-full" style={{ width: kept + "%", background: "var(--ok)" }} />
+              <i className="block h-full flex-1 rounded-full" style={{ background: mix("var(--bad)", 70) }} />
+            </div>}
+            <div className="mt-4 flex flex-col">
+              {p.lines.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3 border-t py-2 text-[13px]"><span className="text-muted-foreground">{k}</span><span className={cn("tabular-nums", v < 0 && "text-[color:var(--bad)]")}>{v < 0 ? signed(v, fmt) : fmt(v)}</span></div>
+              ))}
+            </div>
+            {p.warn && <div className="mt-auto pt-3"><Warn>{p.warn}</Warn></div>}
+          </Card>
+        )
+      })}
+    </div>
+  )
+}
+function Breakdown({ say, rows, total, color = "var(--bad)", fmt = usd0 }) {
+  return (
+    <>
+      <p className="mb-5 max-w-[60ch] text-[19px] font-medium leading-snug tracking-[-0.01em] [&_b]:font-semibold">{say}</p>
+      <Card className="p-6">
+        <div className="flex flex-col gap-4">
+          {rows.map((r) => {
+            const share = (100 * r.value) / total.value
+            return (
+              <div key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 md:grid-cols-[minmax(0,240px)_96px_minmax(0,1fr)_44px]">
+                <span className="text-[14px]">{r.label}</span>
+                <span className="text-right text-[14px] font-medium tabular-nums md:order-none">{fmt(r.value)}</span>
+                <div className="col-span-2 h-2 overflow-hidden rounded-full bg-[color:var(--card2)] md:col-span-1"><i className="block h-full rounded-full" style={{ width: share + "%", background: `linear-gradient(90deg, ${mix(color, 55)}, ${color})` }} /></div>
+                <span className="hidden text-right text-xs tabular-nums text-muted-foreground md:block">{pct(r.value, total.value)}</span>
+              </div>
+            )
+          })}
+        </div>
+        <div className="mt-5 flex justify-between border-t pt-4 text-[15px] font-semibold"><span>{total.label}</span><span className="tabular-nums">{fmt(total.value)}</span></div>
+      </Card>
+    </>
+  )
+}
+/** parts: [{ label, text, c }] (c optional colour; default blue, red, green in order). */
+function Verdict({ parts }) {
+  const cs = ["var(--acc)", "var(--bad)", "var(--ok)", "var(--warn)"]
+  return (
+    <div className={cn("grid gap-3", parts.length >= 3 ? "lg:grid-cols-3" : parts.length === 2 ? "md:grid-cols-2" : "")}>
+      {parts.map((p, i) => {
+        const c = p.c || cs[i % cs.length]
+        return (
+          <Card key={p.label} className="relative overflow-hidden p-6">
+            <i className="absolute inset-x-0 top-0 h-[2px]" style={{ background: c }} />
+            <div className="flex items-center gap-2 text-[13px] font-medium" style={{ color: c }}><Dot c={c} />{p.label}</div>
+            <p className="mt-3 text-[15px] leading-relaxed" style={{ textWrap: "pretty" }}>{p.text}</p>
+          </Card>
+        )
+      })}
+    </div>
+  )
+}
+
+/* Charts */
+function ShareBar({ parts }) {
+  return (
+    <Card className="p-6">
+      <div className="flex h-12 gap-[3px] overflow-hidden rounded-xl">
+        {parts.map((p) => (
+          <Tip key={p.label} tip={`${p.label}: ${pctv(p.share)}`} className="min-w-[3px]" style={{ flex: `${p.share} 1 0` }}>
+            <div className="relative h-12" style={{ background: p.color }}>
+              {p.share >= 8 && <span className="absolute left-3 top-1/2 hidden -translate-y-1/2 text-[13px] font-semibold tabular-nums sm:block" style={{ color: String(p.color).startsWith("var(--gray") ? "hsl(var(--foreground))" : "#fff" }}>{Math.round(p.share)}{pctS()}</span>}
+            </div>
+          </Tip>
+        ))}
+      </div>
+      <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 xl:grid-cols-5">
+        {parts.map((p) => (
+          <div key={p.label}>
+            <div className="flex items-start gap-2 text-xs leading-snug text-muted-foreground"><Dot c={p.color} className="mt-1" />{p.label}</div>
+            <div className="num ml-4 mt-1.5 text-[24px] leading-none">{p.big ?? f0(p.value)}</div>
+            <div className="ml-4 mt-1 text-xs tabular-nums text-muted-foreground">{p.sub ?? pctv(p.share)}</div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  )
+}
+/** Ranked rows, bar behind the label. group = subhead, note = red drop line, strong = highlight (one per chart). */
+function Bars({ items }) {
+  const max = Math.max(...items.map((d) => d.value)) || 1
+  let prev
+  return (
+    <Card className="p-3">
+      <div className="flex flex-col gap-1">
+        {items.map((d) => {
+          const head = d.group && d.group !== prev ? d.group : null
+          prev = d.group
+          const c = d.color || "var(--acc)"
+          return (
+            <div key={(d.group || "") + d.label}>
+              {head && <div className="mb-1 mt-3 px-3 text-xs font-medium text-muted-foreground first:mt-1">{head}</div>}
+              {d.note && <div className="px-3 pb-1 text-[11px] text-[color:var(--bad)]">{d.note}</div>}
+              <div className="relative isolate flex min-h-10 items-center justify-between gap-3 px-3 text-[13px]">
+                <div className="absolute inset-y-0 left-0 -z-10 rounded-lg" style={{ width: Math.max(1.5, (100 * d.value) / max) + "%", background: mix(c, d.strong ? 38 : 16) }} />
+                <span className={cn("truncate", d.strong && "font-medium")}>{d.label}</span>
+                <span className="flex shrink-0 gap-3.5 tabular-nums">{d.meta && <span className="text-muted-foreground">{d.meta}</span>}<span className="font-medium">{d.text}</span></span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </Card>
+  )
+}
+/** Columns. back = grey total behind the value. every = label every nth column (pass 1 and blank labels to pick). */
+function Columns({ items, height = 220, every }) {
+  const max = Math.max(...items.map((d) => Math.max(d.value, d.back ?? 0))) || 1
+  const step = every ?? (items.length > 8 ? 3 : 1)
+  const showTop = items.length <= 8
+  return (
+    <Card className="p-6">
+      <div className={cn("relative", items.some((d) => d.top) && "pt-5")}>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-between" style={{ height }}>
+          {[0, 1, 2, 3].map((i) => <i key={i} className={cn("block border-t", i < 3 && "border-dashed opacity-70")} />)}
+        </div>
+        <div className="relative flex items-end gap-[4px]" style={{ height }}>
+          {items.map((d, i) => {
+            const c = d.color || "var(--ok)"
+            return (
+              <Tip key={i} tip={d.tip} className="flex h-full flex-1 flex-col justify-end">
+                <div className="relative w-full rounded-t-md transition-opacity hover:opacity-80" style={{ height: (100 * (d.back ?? d.value)) / max + "%", background: d.back != null ? "var(--gray)" : `linear-gradient(180deg, ${c}, ${mix(c, 55)})` }}>
+                  {d.top && <span className={cn("absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium tabular-nums", !showTop && "hidden sm:block")}>{d.top}</span>}
+                  {d.back != null && <div className="absolute inset-x-0 bottom-0 rounded-t-md" style={{ height: (100 * d.value) / (d.back || 1) + "%", background: `linear-gradient(180deg, ${c}, ${mix(c, 55)})` }} />}
+                </div>
+              </Tip>
+            )
+          })}
+        </div>
+      </div>
+      <div className="mt-2 flex gap-[4px]">
+        {items.map((d, i) => <span key={i} className="flex-1 overflow-visible whitespace-nowrap text-center text-[11px] text-muted-foreground">{i % step === 0 ? d.label : ""}</span>)}
+      </div>
+    </Card>
+  )
+}
+function Legend({ items }) {
+  return <div className="mb-4 flex flex-wrap gap-2 text-xs text-muted-foreground">{items.map(([label, color]) => <span key={label} className="flex items-center gap-1.5 rounded-full border px-2.5 py-1"><Dot c={color} />{label}</span>)}</div>
+}
+
+/* Tables and entities */
+const TH = "border-b bg-[color:var(--card2)] px-4 py-3 text-left text-xs font-medium text-muted-foreground"
+/** cols: { h, cell: r => node, num, money: r => number (gets +/- colour) }. flag(r) = red edge. */
+function EntityTable({ rows, cols, total, foot, flag }) {
+  const cell = (c, r, j, isTotal) => {
+    const v = c.money ? c.money(r) : null
+    return <td key={j} className={cn("px-4 py-3 align-top", !isTotal && "border-b", (c.num || c.money) && "whitespace-nowrap text-right tabular-nums", j === 0 && "min-w-[150px]", v != null && tone(v))}>{v != null ? signed(v) : c.cell(r)}</td>
+  }
+  return (
+    <>
+      <Card className="overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-[13px]">
+            <thead><tr>{cols.map((c) => <th key={c.h} className={cn(TH, "whitespace-nowrap", (c.num || c.money) && "text-right")}>{c.h}</th>)}</tr></thead>
+            <tbody>
+              {rows.map((r, i) => {
+                const bad = flag && flag(r)
+                return <tr key={i} className="transition-colors hover:bg-[color:var(--card2)]" style={bad ? { background: mix("var(--bad)", 7), boxShadow: "inset 3px 0 0 var(--bad)" } : undefined}>{cols.map((c, j) => cell(c, r, j))}</tr>
+              })}
+              {total && <tr className="bg-[color:var(--card2)] font-semibold">{cols.map((c, j) => cell(c, total, j, true))}</tr>}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      {foot && <p className="mt-3 max-w-[75ch] text-xs leading-relaxed text-muted-foreground">{foot}</p>}
+    </>
+  )
+}
+function EntityCards({ items, fmt = usd0 }) {
+  return (
+    <div className={cn("grid gap-3 md:grid-cols-2", items.length >= 3 && items.length !== 4 && "2xl:grid-cols-3")}>
+      {items.map((x) => (
+        <Card key={x.name} className="flex flex-col p-6">
+          <header className="flex items-start justify-between gap-3">
+            <div><h3 className="text-[16px] font-semibold tracking-[-0.01em]">{x.name}</h3>{x.sub && <div className="mt-0.5 text-xs text-muted-foreground">{x.sub}</div>}</div>
+            <div className={cn("num whitespace-nowrap text-[28px] leading-none", tone(x.value))}>{x.big ?? signed(x.value, fmt)}</div>
+          </header>
+          <p className="mt-4 text-[14px] font-medium">{x.verdict}</p>
+          <dl className="mt-4 grid grid-cols-2 gap-2">{x.facts.map(([k, v]) => <div key={k} className="rounded-lg bg-[color:var(--card2)] px-3 py-2.5"><dt className="text-[11px] text-muted-foreground">{k}</dt><dd className="mt-0.5 text-[15px] font-medium tabular-nums">{v}</dd></div>)}</dl>
+          {x.chips && <div className="mt-3 flex flex-wrap gap-1.5">{x.chips.map(([k, v]) => <Pill key={k} c={Math.round(v) < 0 ? "var(--bad)" : Math.round(v) > 0 ? "var(--ok)" : "var(--gray2)"}>{k} {signed(v, fmt)}</Pill>)}</div>}
+          {x.story && <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{x.story}</p>}
+        </Card>
+      ))}
+    </div>
+  )
+}
+function Callouts({ items }) {
+  return (
+    <div className="mb-4 grid gap-3 sm:grid-cols-2">
+      {items.map((x) => (
+        <Card key={x.k} className="p-5">
+          <div className="text-xs text-muted-foreground">{x.k}</div>
+          <div className="num mt-2 text-[26px] leading-none">{x.a}<span className="mx-2 text-xs font-normal tracking-normal text-muted-foreground">{x.w}</span>{x.b}</div>
+        </Card>
+      ))}
+    </div>
+  )
+}
+/** Plain table: head = [labels], rows = [[cells]], first column text, the rest right aligned. hl(i) highlights a row. */
+function DataTable({ head, rows, hl }) {
+  return (
+    <Card className="overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-[13px] tabular-nums">
+          <thead><tr>{head.map((h, j) => <th key={j} className={cn(TH, "whitespace-nowrap", j && "text-right")}>{h}</th>)}</tr></thead>
+          <tbody>{rows.map((r, i) => <tr key={i} className="hover:bg-[color:var(--card2)]" style={hl && hl(i) ? { background: mix("var(--warn)", 10), boxShadow: "inset 3px 0 0 var(--warn)" } : undefined}>{r.map((c, j) => <td key={j} className={cn("border-b px-4 py-3", j ? "whitespace-nowrap text-right" : "")}>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </Card>
+  )
+}
+function Points({ items }) {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      {items.map((x) => (
+        <Card key={x.h} className="p-6">
+          <div className="num text-[34px] leading-none">{x.big}</div>
+          {x.bk && <div className="mt-2 text-xs text-muted-foreground">{x.bk}</div>}
+          <h3 className="mt-4 text-[15px] font-semibold">{x.h}</h3>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{x.p}</p>
+        </Card>
+      ))}
+    </div>
+  )
+}
+function Fold({ items, open }) {
+  return (
+    <div className="flex flex-col gap-2">
+      {items.map((x) => (
+        <details key={x.title} open={x.title === open} className="card group overflow-hidden">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-[14px] font-medium transition-colors hover:bg-[color:var(--card2)]">
+            {x.title}
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className="text-muted-foreground transition-transform group-open:rotate-180"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </summary>
+          <div className="border-t px-5 py-4 text-[13px] leading-relaxed text-muted-foreground [&_li]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_b]:text-foreground">{x.body}</div>
+        </details>
+      ))}
+    </div>
+  )
+}
+/* ================= END KIT ================= */
+
+/* ================= PAGE: replace everything down to END PAGE. Example: invented café data. ================= */
+const MONTHS = D.months
+const MONTH = { Sep: ["September", "Září", "Sep", "zář"], Oct: ["October", "Říjen", "Oct", "říj"], Nov: ["November", "Listopad", "Nov", "lis"] }
+const inn = (e) => MONTHS.reduce((a, m) => a + e.months[m].in, 0)
+const out = (e) => MONTHS.reduce((a, m) => a + e.months[m].out, 0)
+const net = (e, m) => (m ? e.months[m].in - e.months[m].out : inn(e) - out(e))
+const ents = [...D.entities].sort((a, b) => net(b) - net(a))
+const IN = ents.reduce((a, e) => a + inn(e), 0)
+const OUT = ents.reduce((a, e) => a + out(e), 0)
+const losers = ents.filter((e) => net(e) < 0)
+const month = (m) => ({ in: ents.reduce((a, e) => a + e.months[m].in, 0), out: ents.reduce((a, e) => a + e.months[m].out, 0) })
+const cents = Math.round((100 * OUT) / IN)
+const best = ents[0], worst = ents[ents.length - 1]
+const freeBags = D.outParts.find((r) => /free/i.test(r.label)).value
+
+function App() {
+  const t = useT()
+  const one = losers.length === 1
+  const loserNames = losers.map((e) => e.name).join(t(" and ", " a "))
+  const mName = (m) => t(MONTH[m][0], MONTH[m][1])
+  const mShort = (m) => t(MONTH[m][2], MONTH[m][3])
+  return (
+    <Shell rail={
+      <Rail
+        eyebrow={<>{t("Café partners · Sep to Nov 2026", "Partnerské kavárny · září až listopad 2026")}<br />{t("Sample report, invented data", "Ukázkový report, vymyšlená data")}</>}
+        lead={signed(IN - OUT)}
+        after={t(" from 8 café partners.", " od 8 partnerských kaváren.")}
+        rest={one ? t("One of them loses us money.", "Jedna z nich na nás prodělává.") : t(`${losers.length} of them lose us money.`, `${losers.length} z nich na nás prodělávají.`)}
+        kpis={[
+          { k: t("Money in", "Příjmy"), v: usdK(IN), n: t("café orders", "objednávky kaváren"), c: "var(--ok)" },
+          { k: t("Money out", "Výdaje"), v: usdK(OUT), n: t("discounts, bags, commission", "slevy, balíčky, provize"), c: "var(--bad)" },
+          { k: t("Kept per $1", "Zůstane z $1"), v: `${100 - cents}¢`, n: t(`${cents}¢ goes back out`, `${cents} ¢ jde zpět ven`), c: "var(--acc)" },
+          { k: t("In the red", "Ve ztrátě"), v: f0(losers.length), n: loserNames, c: "var(--bad)" },
+        ]}
+        nav={[["result", t("Result", "Výsledek")], ["months", t("Month by month", "Po měsících")], ["where", t("Where the money goes", "Kam jdou peníze")], ["verdict", t("Verdict", "Verdikt")], ["weeks", t("Orders by week", "Objednávky po týdnech")], ["all", t("Every café", "Všechny kavárny")], ["decide", t("Best and worst", "Nejlepší a nejhorší")], ["detail", t("Method", "Metodika")]]}
+      />
+    }>
+      <Lede>{t(
+        <>The eight cafés brought in {usd0(IN)} and cost us {usd0(OUT)}, so <b>we kept {usd0(IN - OUT)} in three months.</b> {loserNames} costs more than it brings in, and two open invoices could still take {usd0(1240)} off November.</>,
+        <>Osm kaváren přineslo {usd0(IN)} a stálo nás {usd0(OUT)}, takže <b>za tři měsíce nám zůstalo {usd0(IN - OUT)}.</b> {loserNames} nás stojí víc, než přinese, a dvě otevřené faktury mohou listopad ještě snížit o {usd0(1240)}.</>,
+      )}</Lede>
+
+      <Section id="result" title={t("The result", "Výsledek")} tag={t("1 Sep to 30 Nov", "1. 9. až 30. 11.")}>
+        <Equation
+          terms={[{ label: t("Money in", "Příjmy"), value: IN, note: t("café orders", "objednávky kaváren") }, { label: t("Money out", "Výdaje"), value: -OUT, note: t("every cost tied to them", "všechny náklady s nimi spojené") }]}
+          result={{ label: t("Profit", "Zisk"), value: IN - OUT, note: t("three months", "tři měsíce") }} />
+      </Section>
+
+      <Section id="months" title={t("Month by month", "Po měsících")} cap={t(`Profit every month. October kept the least: ${pct(month("Oct").out, month("Oct").in)} of its money went back out.`, `Zisk každý měsíc. V říjnu zůstalo nejméně: ${pct(month("Oct").out, month("Oct").in)} peněz šlo zpět ven.`)}>
+        <Periods items={MONTHS.map((m, i) => {
+          const x = month(m)
+          return { title: mName(m), lines: [[t("Money in", "Příjmy"), x.in], [t("Money out", "Výdaje"), -x.out]], net: x.in - x.out,
+            note: t(`${pct(x.out, x.in)} went back out`, `${pct(x.out, x.in)} šlo zpět ven`),
+            warn: i === MONTHS.length - 1 ? t(<>Two invoices are still open. If both go unpaid, November drops by <b>{usd0(1240)}</b>.</>, <>Dvě faktury jsou stále otevřené. Pokud nebudou zaplacené, listopad klesne o <b>{usd0(1240)}</b>.</>) : null }
+        })} />
+      </Section>
+
+      <Section id="where" title={t("Where the money goes", "Kam jdou peníze")}>
+        <Breakdown
+          say={t(<>For every $1 the cafés pay us, <b className="text-[color:var(--bad)]">{cents} cents</b> goes back out.</>, <>Z každého dolaru, který nám kavárny zaplatí, jde <b className="text-[color:var(--bad)]">{cents} centů</b> zpět ven.</>)}
+          rows={D.outParts.map((r) => ({ label: t(r.label, r.label_cs), value: r.value }))}
+          total={{ label: t("Money out", "Výdaje"), value: OUT }} />
+      </Section>
+
+      <Section id="verdict" title={t("Verdict", "Verdikt")}>
+        <Verdict parts={[
+          { label: t("What happened", "Co se stalo"), text: t(`The cafés made ${usd0(IN - OUT)} in three months. ${best.name} made the most, ${usd0(net(best))}, with only ${f0(best.customers)} customers.`, `Kavárny vydělaly ${usd0(IN - OUT)} za tři měsíce. Nejvíc ${best.name}, ${usd0(net(best))}, a to jen s ${f0(best.customers)} zákazníky.`) },
+          { label: t("What is broken", "Co nefunguje"), text: t(`${loserNames} takes back ${usd2(out(worst) / inn(worst))} for every $1 it brings in. Free bags alone cost ${usd0(freeBags)} across all cafés.`, `${loserNames} si vezme zpět ${usd2(out(worst) / inn(worst))} z každého dolaru, který přinese. Jen balíčky zdarma stály u všech kaváren ${usd0(freeBags)}.`) },
+          { label: t("What to do", "Co udělat"), text: t("Stop free bags for cafés under 20 customers. Chase the two open invoices before the next delivery.", "Zastavit balíčky zdarma pro kavárny pod 20 zákazníků. Před další dodávkou vymoct dvě otevřené faktury.") },
+        ]} />
+      </Section>
+
+      <Section id="weeks" title={t("Orders by week", "Objednávky po týdnech")} tag={t("All cafés", "Všechny kavárny")}>
+        <Columns height={200} items={D.weekly.map((w) => ({ label: day(w.week), value: w.orders, tip: t(`Week of ${day(w.week)}: ${f0(w.orders)} orders`, `Týden od ${day(w.week)}: ${f0(w.orders)} objednávek`) }))} />
+      </Section>
+
+      <Section id="all" title={t("Every café", "Všechny kavárny")} cap={t("Sorted by profit. A red row loses money.", "Seřazeno podle zisku. Červený řádek je ve ztrátě.")}>
+        <EntityTable rows={ents} flag={(e) => net(e) < 0}
+          cols={[
+            { h: t("Café", "Kavárna"), cell: (e) => <><b className="font-medium">{e.name}</b><span className="block text-xs text-muted-foreground">{e.code}</span></> },
+            { h: t("Customers", "Zákazníci"), cell: (e) => f0(e.customers), num: true },
+            { h: t("Money in", "Příjmy"), cell: (e) => usd0(inn(e)), num: true },
+            { h: t("Money out", "Výdaje"), cell: (e) => usd0(out(e)), num: true },
+            { h: t("Profit", "Zisk"), money: (e) => net(e) },
+            ...MONTHS.map((m) => ({ h: mShort(m), money: (e) => net(e, m) })),
+            { h: t("Took back", "Vráceno"), cell: (e) => pct(out(e), inn(e)), num: true },
+          ]}
+          total={{ name: t("All 8", "Všech 8"), code: "", customers: ents.reduce((a, e) => a + e.customers, 0), months: Object.fromEntries(MONTHS.map((m) => [m, month(m)])) }}
+          foot={t("Money out is discounts on their orders, free bags and samples, commission and delivery. Took back = money out as a share of money in.", "Výdaje jsou slevy na jejich objednávky, balíčky a vzorky zdarma, provize a doprava. Vráceno = výdaje jako podíl z příjmů.")} />
+      </Section>
+
+      <Section id="decide" title={t("Best and worst", "Nejlepší a nejhorší")}>
+        <EntityCards items={[best, worst].map((e) => ({
+          name: e.name, sub: e.code, value: net(e),
+          verdict: net(e) >= 0 ? t("Best café. Profit grew every month.", "Nejlepší kavárna. Zisk rostl každý měsíc.") : t("The only café in the red, every month.", "Jediná kavárna ve ztrátě, a to každý měsíc."),
+          facts: [[t("Customers", "Zákazníci"), f0(e.customers)], [t("Money in", "Příjmy"), usd0(inn(e))], [t("Money out", "Výdaje"), usd0(out(e))], [t("Took back", "Vráceno"), pct(out(e), inn(e))]],
+          chips: MONTHS.map((m) => [mShort(m), net(e, m)]),
+          story: net(e) >= 0
+            ? t(`Only ${f0(e.customers)} customers, yet the highest profit: ${usd0(inn(e) / e.customers)} in orders per customer. It keeps ${100 - Math.round((100 * out(e)) / inn(e))} cents of every dollar.`, `Jen ${f0(e.customers)} zákazníků, a přesto nejvyšší zisk: ${usd0(inn(e) / e.customers)} objednávek na zákazníka. Z každého dolaru jí zůstane ${100 - Math.round((100 * out(e)) / inn(e))} centů.`)
+            : t(`Its costs ran above its orders in all three months. It cost us ${usd0(-net(e))} in total.`, `Náklady převýšily objednávky ve všech třech měsících. Celkem nás stála ${usd0(-net(e))}.`),
+        }))} />
+      </Section>
+
+      <Section id="detail" title={t("Method", "Metodika")}>
+        <Fold open={t("How this was worked out", "Jak jsme to spočítali")} items={[
+          { title: t("How this was worked out", "Jak jsme to spočítali"), body: <ol>
+            <li>{t("Source: invented sample data, 1 Sep to 30 Nov 2026, eight cafés.", "Zdroj: vymyšlená ukázková data, 1. 9. až 30. 11. 2026, osm kaváren.")}</li>
+            <li>{t("Money in is the full value of each café's orders. Money out is every cost tied to a café: discounts, free bags and samples, commission and delivery.", "Příjmy jsou celková hodnota objednávek každé kavárny. Výdaje jsou všechny náklady spojené s kavárnou: slevy, balíčky a vzorky zdarma, provize a doprava.")}</li>
+            <li>{t("Each order counts in the month it was placed.", "Každá objednávka se počítá do měsíce, kdy vznikla.")}</li>
+            <li>{t("Not included: roasting and staff costs, which we pay with or without the cafés.", "Nezahrnuto: pražení a mzdy, které platíme s kavárnami i bez nich.")}</li>
+          </ol> },
+          { title: t("Data problems found", "Nalezené problémy v datech"), body: <ul><li>{t("None, the data is invented. A real report lists every problem here with the number of rows it touched.", "Žádné, data jsou vymyšlená. Skutečný report zde uvádí každý problém a počet dotčených řádků.")}</li></ul> },
+          { title: t("Independent checks", "Nezávislé kontroly"), body: <ul>
+            <li>{t(`The café rows add up to the total row, ${usd0(IN - OUT)}.`, `Řádky kaváren dávají součet ${usd0(IN - OUT)}.`)}</li>
+            <li>{t(`The four cost lines add up to money out, ${usd0(OUT)}.`, `Čtyři nákladové položky dávají dohromady výdaje ${usd0(OUT)}.`)}</li>
+          </ul> },
+        ]} />
+      </Section>
+    </Shell>
+  )
+}
+/* ================= END PAGE ================= */
+
+ReactDOM.createRoot(document.getElementById("root")).render(<LangProvider><App /></LangProvider>)
+</script>
+</body>
+</html>
